@@ -5,6 +5,10 @@ allowBuilds:
   prisma: true
   sharp: true
 
+minimumReleaseAgeExclude:
+  - glob@15.0.20
+  - minimatch@11.0.31
+
 # next 15.x 固定依赖 postcss 8.4.31，该版本存在 sourceMappingURL 任意文件读取
 # 与 </style> 未转义两项 high 漏洞。上游 15.x 未跟进，此处强制统一到已修复的
 # 8.5.x（postcss 同主版本内向后兼容）。升 next 16 或等官方跟进后可移除。
@@ -25,9 +29,11 @@ allowBuilds:
 overrides:
   postcss: ^8.5.32
   deepmerge-ts: ^8.0.2
-  "minimatch@>=7.0.0 <11.0.1": 11.0.1
+  "minimatch@>=7.0.0 <11.0.31": 11.0.31
   # @prisma/config@6 pulls effect <=3.22.0, affected by GHSA-7589-6fvf-x4pw (ReDoS).
   # Pin the first patched 3.x release until Prisma's dependency range moves forward.
   effect: 3.22.1
   # GHSA-3g3m-2fjr-6pw4: cancelled glob traversals must stop accessing files.
-  "glob@>=9.0.0 <14.0.2": 14.0.2
+  "glob@>=9.0.0 <15.0.20": 15.0.20
+  "cross-spawn@>=7.0.0 <7.1.2": 7.1.2
+  "vite@>=6.0.0 <8.4.6": 8.4.6
